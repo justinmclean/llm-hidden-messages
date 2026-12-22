@@ -93,9 +93,11 @@ Two more commands:
 - `tools/bench.py` makes the table above.
 - `tools/cross_device.py` hides on the Mac's main processor and reads back on its graphics chip.
 
-## Limits
+## Can it be spotted?
 
-- Someone with the same model can spot the longer stories. Left to write on its own, the model now and then uses an unlikely piece: one outside its top 40, or one of the pieces left off the list to avoid the "in" and "inside" problem. These stories never do. I had the model write 24 stories of 300 pieces on its own, at the same setting hiding uses, and every one had at least one such piece, 5.5 on average. For each hidden story I also worked out the chance that the model writing on its own would have produced none: 38% for "hi", between 1% and 8% for the middle-length secrets, and 0.015% for "Plan B: leave at dawn, take the north road." So with the model in hand, a long story with no unlikely pieces is a strong sign of a hidden message. Without the model, there's nothing to check against. `tools/missing_pieces.py` makes these numbers.
+Only by someone with the same model, and only for longer secrets. Writing on its own, the model sometimes uses a piece that would never be on the list. All 24 stories it wrote by itself had at least one. Hidden stories never do.
+
+The longer the story, the more that stands out. For "hi", there's a 38% chance the model alone would also have used none. For "Plan B: leave at dawn, take the north road.", it's 0.015%. `tools/missing_pieces.py` makes these numbers.
 
 ## Licence
 
